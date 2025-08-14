@@ -1,0 +1,171 @@
+
+<section class="skincare-history">
+  <div class="history-header">
+    <h2>Storia e Filosofia della Skincare Coreana</h2>
+    <p>Un rituale millenario che unisce natura, innovazione e arte, per nutrire la pelle e l’anima.</p>
+  </div>
+
+  <div class="history-timeline">
+    <div class="history-item">
+      <div class="history-image" style="background-image:url('https://images.unsplash.com/photo-1581089781785-603411fa81e5?auto=format&fit=crop&w=900&q=80');"></div>
+      <div class="history-content">
+        <span class="history-year">Dinastia Joseon</span>
+        <h3>Origini antiche</h3>
+        <p>La pelle candida e luminosa era segno di purezza e virtù. Le donne coreane utilizzavano infusi di riso e maschere a base di miele e farina di fagioli.</p>
+      </div>
+    </div>
+
+    <div class="history-item">
+      <div class="history-image" style="background-image:url('https://images.unsplash.com/photo-1586943089783-7131f3fb9e3b?auto=format&fit=crop&w=900&q=80');"></div>
+      <div class="history-content">
+        <span class="history-year">Tradizione botanica</span>
+        <h3>Erbe e rimedi naturali</h3>
+        <p>Il ginseng per rivitalizzare, il tè verde per purificare, la radice di liquirizia per lenire: la natura come fonte di bellezza.</p>
+      </div>
+    </div>
+
+    <div class="history-item">
+      <div class="history-image" style="background-image:url('https://images.unsplash.com/photo-1596464716122-9c73f7453d5b?auto=format&fit=crop&w=900&q=80');"></div>
+      <div class="history-content">
+        <span class="history-year">2000s</span>
+        <h3>La rivoluzione K-Beauty</h3>
+        <p>Dalla Corea al mondo: maschere in tessuto, creme multifunzione e layering di idratazione diventano un fenomeno globale.</p>
+      </div>
+    </div>
+
+    <div class="history-item">
+      <div class="history-image" style="background-image:url('https://images.unsplash.com/photo-1596461404969-9ae70f2830c1?auto=format&fit=crop&w=900&q=80');"></div>
+      <div class="history-content">
+        <span class="history-year">Oggi</span>
+        <h3>Rituali consapevoli</h3>
+        <p>Prodotti clean, formulazioni innovative e ingredienti tradizionali si fondono per un approccio olistico alla cura della pelle.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+.skincare-history {
+  background: linear-gradient(135deg, #fdf8f3 0%, #f8efe6 100%);
+  padding: 60px 20px;
+  font-family: 'Helvetica Neue', sans-serif;
+}
+
+.history-header {
+  text-align: center;
+  max-width: 800px;
+  margin: 0 auto 60px;
+}
+
+.history-header h2 {
+  font-family: 'Playfair Display', serif;
+  font-size: 2.8rem;
+  color: #8b5e3c;
+  margin-bottom: 15px;
+}
+
+.history-header p {
+  font-size: 1.2rem;
+  color: #6f5846;
+  line-height: 1.6;
+}
+
+/* Timeline */
+.history-timeline {
+  display: flex;
+  flex-direction: column;
+  gap: 60px;
+  position: relative;
+}
+
+.history-timeline::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 40px;
+  width: 4px;
+  height: 100%;
+  background: linear-gradient(to bottom, #d1b38e, #b88a5a);
+}
+
+.history-item {
+  display: flex;
+  gap: 20px;
+  align-items: center;
+  opacity: 0;
+  transform: translateY(50px);
+  transition: all 0.8s ease-out;
+}
+
+.history-item.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.history-image {
+  flex-shrink: 0;
+  width: 80px;
+  height: 80px;
+  border-radius: 50%;
+  background-size: cover;
+  background-position: center;
+  border: 3px solid #d1b38e;
+  box-shadow: 0 4px 15px rgba(139, 94, 60, 0.2);
+}
+
+.history-content {
+  background: #fffaf6;
+  padding: 20px 25px;
+  border-radius: 14px;
+  border: 1px solid #e2c7aa;
+  box-shadow: 0 6px 20px rgba(139, 94, 60, 0.12);
+  flex: 1;
+}
+
+.history-year {
+  font-size: 0.85rem;
+  color: #b88a5a;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  font-weight: bold;
+}
+
+.history-content h3 {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.4rem;
+  color: #5b4432;
+  margin: 8px 0;
+}
+
+.history-content p {
+  font-size: 1rem;
+  color: #6f5846;
+  line-height: 1.5;
+}
+
+/* Responsive */
+@media screen and (max-width: 768px) {
+  .history-timeline::before {
+    left: 20px;
+  }
+  .history-item {
+    flex-direction: row;
+  }
+  .history-image {
+    width: 65px;
+    height: 65px;
+  }
+}
+</style>
+
+<script>
+// Animazione in scroll
+document.addEventListener("scroll", function() {
+  document.querySelectorAll(".history-item").forEach(item => {
+    let rect = item.getBoundingClientRect();
+    if (rect.top < window.innerHeight - 80) {
+      item.classList.add("visible");
+    }
+  });
+});
+</script>

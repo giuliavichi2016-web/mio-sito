@@ -1,0 +1,214 @@
+
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Ingredienti Chiave della Skincare Coreana</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display&display=swap" rel="stylesheet">
+  <style>
+    
+      :root{
+      --bg: #A1887F;
+      --card: #f5e9dc;
+      --muted: #5c4a3b;
+      --radius: 16px;
+      --shadow: 0 8px 24px rgba(201,143,59,0.15);
+      --shadow-hover: 0 14px 34px rgba(16,16,16,0.12);
+    }
+    *{
+      box-sizing:border-box;
+      margin:0;
+      padding:0
+    }
+    body{
+      font-family:Inter, sans-serif;
+      background:var(--bg);
+      color:#2d1e17;
+      padding:48px 24px;
+      display:flex;
+      justify-content:center;
+    }
+    .container{
+      max-width:1100px;
+      width:100%;
+      background-color: rgba(245, 240, 230, 0.70);
+      padding: 24px;
+      border-radius: 16px;
+      box-shadow: 0 8px 24px rgba(0,0,0,0.1);
+      backdrop-filter: saturate(180%) blur(8px);
+    }
+    h1{
+      font-family: 'Playfair Display', serif;
+      font-size:28px;
+      font-weight:700;
+      text-align:center;
+      margin-bottom:20px;
+      color:#4a3b2a;
+    }
+    .subtitle {
+      font-size: 16px;
+      font-weight: 400;
+      color: #5b4a3e;
+      line-height: 1.6;
+      max-width: 800px;
+      margin: 0 auto 30px auto;
+      text-align: center;
+      font-style: normal;
+      
+    }
+    .grid{
+      display:grid;
+      gap:20px;
+      grid-template-columns:repeat(3,1fr);
+    }
+    @media (max-width:900px){.grid{grid-template-columns:repeat(2,1fr)}}
+    @media (max-width:600px){.grid{grid-template-columns:1fr}}
+    @media (max-width: 400px) {
+     .card-content {
+       padding: 12px;
+     }
+    }
+    .card{
+      background:var(--card);
+      border-radius:var(--radius);
+      box-shadow: var(--shadow);
+      transition:transform .28s, box-shadow .28s;
+      overflow:hidden;
+      display:flex;
+      flex-direction:column;
+    }
+    .card:hover{
+      transform:translateY(-6px);
+      box-shadow:var(--shadow-hover);
+    }
+    .card img{
+      width:100%;
+      height:180px;
+      object-fit:cover;
+    }
+    .card-content{
+      padding:16px;
+    }
+    .card-content h2{
+      font-size:18px;
+      font-weight:700;
+      margin-bottom:8px;
+      color:#4a3b2a;
+    }
+    .card-content p{
+      font-size:14px;
+      color:#6a5944;
+      line-height:1.6;
+    }
+    .card:focus-within {
+      outline: 2px solid var(--accent-amber);
+      outline-offset: 4px;
+    }
+    .sfondo {
+      position: fixed;
+      top: 0; left: 0;
+      width: 100vw;
+      height: 100vh;
+      background-image: url('immagini/sfondo.jpg'); 
+      background-size: cover;
+      background-position: center;
+      filter: blur(2px);
+      opacity: 0.40;
+      z-index: -1;
+      pointer-events: none;
+    }
+  </style>
+</head>
+<body>
+  <div class="sfondo"></div>
+  <div class="container">
+    <h1>Ingredienti chiave della skincare coreana</h1>
+    <p class="subtitle">
+      Nella skincare coreana si privilegiano ingredienti naturali che nutrono e 
+      proteggono la pelle con delicatezza,
+      preservandone equilibrio, luminosità e giovinezza in armonia con la natura.</p>
+
+    <div class="grid">
+      <div class="card">
+        <img src="immagini/centella-asiatica.jpg" alt="Centella asiatica" />
+        <div class="card-content">
+          <h2>Centella asiatica</h2>
+          <p>La centella asiatica è una pianta lenitiva e rigenerante che calma le infiammazioni, 
+            favorisce la riparazione della pelle e ne migliora elasticità e idratazione. Adatta particolarmente a pelli sensibili e arrossate.</p>
+        </div>
+      </div>
+      <div class="card">
+        <img src="immagini/bava-di-lumaca.jpg" alt="Bava di lumaca" />
+        <div class="card-content">
+          <h2>Bava di lumaca</h2>
+          <p>La bava di lumaca è Idratante e rigenerante, stimola la produzione di collagene e 
+            favorisce la riparazione di cicatrici e imperfezioni. 
+            Adatta a pelli sensibili e secche.</p>
+        </div>
+      </div>
+      <div class="card">
+        <img src="immagini/gingseng.jpg" alt="Gingseng rosso" />
+        <div class="card-content">
+          <h2>Gingseng rosso</h2>
+          <p>Il ginseng rosso è un potente alleato anti-età che stimola collagene, 
+            migliora tonicità e luminosità, proteggendo e nutrendo la pelle. Adatto a tutti i tipi di pelle.</p>
+        </div>
+      </div>
+      <div class="card">
+        <img src="immagini/propoli.jpg" alt="Propoli" />
+        <div class="card-content">
+          <h2>Propoli</h2>
+          <p>La propoli è nota per le sue proprietà antibatteriche, 
+            antinfiammatorie e antiossidanti che proteggono, rigenerano e idratano la pelle.
+            Adatta a pelli miste e grasse.</p>
+        </div>
+      </div>
+      <div class="card">
+        <img src="immagini/artemisia.jpg" alt="Artemisia" />
+        <div class="card-content">
+          <h2>Artemisia</h2>
+          <p>L'artemisia è nota per le sue proprietà calmanti e antinfiammatorie, 
+            perfette per lenire le impurità e purificare la pelle. Adatta a tutti i tipi di pelle, 
+            sopratutto per quelle sensibili e grasse.</p>
+        </div>
+      </div>
+      <div class="card">
+        <img src="immagini/riso.jpg" alt="Riso" />
+        <div class="card-content">
+          <h2>Riso</h2>
+          <p>Il riso idrata, illumina e uniforma il tono della pelle. Ricco di antiossidanti, 
+            contrasta i segni dell’età e calma rossori. Adatto a tutti i tipi di pelle, 
+            soprattutto sensibili e secche.</p>
+        </div>
+      </div>
+      <div class="card">
+        <img src="immagini/niacinamide.jpg" alt="Niacinamide" />
+        <div class="card-content">
+          <h2>Niacinamide</h2>
+          <p>La niacinamide migliora la barriera cutanea, regola il sebo e riduce i pori. 
+            Uniforma il tono, attenua macchie e rossori, e contrasta i segni dell’invecchiamento.
+            Adatta a tutti i tipi di pelle.</p>
+        </div>
+      </div>
+      <div class="card">
+        <img src="immagini/soia.jpg" alt="Soia" />
+        <div class="card-content">
+          <h2>Soia</h2>
+          <p>La soia migliora elasticità e compattezza, illumina l’incarnato e riduce macchie scure.
+             Offre idratazione profonda e protegge la pelle dall’invecchiamento precoce, 
+             calmando rossori e irritazioni. Adatta a tutti i tipi di pelle.</p>
+        </div>
+      </div>
+      <div class="card">
+        <img src="immagini/Tè verde.jpg" alt="Tè verde" />
+        <div class="card-content">
+          <h2>Tè verde</h2>
+          <p>Il tè verde è ricco di antiossidanti e lenitivo, regola il sebo e protegge la pelle da irritazioni e raggi UV.
+             Adatto a pelli grasse e sensibili.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</body>
+</html>

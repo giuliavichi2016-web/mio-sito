@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Glow Ritual</title>
+<style>
+  /* Reset e base */
+  body {
+    font-family: 'Segoe UI', sans-serif;
+    background-color: #f5e9dc;
+    margin: 0;
+    padding: 0;
+    color: #6a5944;
+  }
+  h1, h2, p {
+    margin: 0;
+  }
+
+  /* Hero Section */
+  .hero-section {
+    position: relative; /* per contenere ::before */
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    padding: 4vw 5vw;
+    gap: 4vw;
+    min-height: 50vh;
+    box-sizing: border-box;
+    overflow: hidden; /* per contenere il blur */
+  }
+
+  /* Immagine sfocata dietro il testo */
+  .hero-section::before {
+    content: "";
+    position: absolute;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background: url('immagini/sfondo.jpg') center/cover no-repeat;
+    filter: blur(2px);
+    opacity: 0.40;
+    z-index: 0;
+  }
+
+  /* Testo sopra l'immagine */
+  .text-content, .image-content {
+    position: relative;
+    z-index: 1;
+  }
+
+  .text-content {
+    flex: 1 1 40%;
+    max-width: 480px;
+    min-width: 280px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+
+  .text-content h1 {
+    color: #4a3b2a;
+    font-size: clamp(2rem, 4vw, 3rem);
+    margin-bottom: 0.8em;
+    line-height: 1.1;
+  }
+
+  .text-content h2 {
+    color: #6a5944;
+    font-weight: 600;
+    margin-bottom: 15px;
+  }
+
+  .text-content p {
+    font-size: 1.1rem;
+    line-height: 1.5;
+    color: #6a5944;
+    max-width: 480px;
+  }
+
+  .image-content{
+    flex: 1 1 55%; /* più spazio */
+    max-width: 450px;
+    min-width: 320px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+  }
+
+  .image-content img {
+    width: 100%;
+    height: auto;
+    border-radius: 50%;
+    box-shadow: 0 10px 30px rgba(160, 120, 85, 0.2);
+    object-fit: cover;
+  }
+
+  /* Scroll container (10 step skincare) */
+  h3.section-title {
+    text-align: center;
+    margin: 40px 0 15px 0;
+    color: #6a5944;
+    font-size: 2rem;
+  }
+
+  .scroll-container {
+    display: flex;
+    overflow-x: auto;
+    gap: 15px;
+    padding: 0 20px 40px 20px;
+    scroll-behavior: smooth;
+  }
+
+  .scroll-container::-webkit-scrollbar {
+    height: 8px;
+  }
+  .scroll-container::-webkit-scrollbar-thumb {
+    background: #6a5944;
+    border-radius: 5px;
+  }
+
+  .step {
+    background: #f5e9dc;
+    border: 2px solid #6a5944;
+    border-radius: 12px;
+    flex: 0 0 200px;
+    text-align: center;
+    cursor: pointer;
+    box-shadow: 0px 4px 12px rgba(160, 120, 85, 0.1);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+  }
+  .step:hover {
+    transform: translateY(-4px);
+    box-shadow: 0px 6px 16px rgba(160, 120, 85, 0.25);
+  }
+
+  .step img {
+    width: 100%;
+    height: auto;
+    object-fit: cover;
+    border-bottom: 1px solid #6a5944;
+    border-radius: 10px 10px 0 0;
+  }
+
+  .step p {
+    margin: 10px 0;
+    font-weight: bold;
+    color: #6a5944;
+  }
+
+  /* Modal */
+  /* aggiungi global box-sizing */
+  *, *::before, *::after {
+    box-sizing: border-box;
+  }
+
+  .modal {
+      display: none;
+      position: fixed;
+      z-index: 1000;
+      padding-top: 80px;
+      left: 0;
+      top: 0;
+      width: 100%;
+      height: 100%;
+      background-color: rgba(0,0,0,0.6);
+    }
+
+    .modal-content {
+      background-color: #f5e9dc;
+      margin: auto;
+      padding: 20px;
+      border: 2px solid #6a5944;
+      border-radius: 10px;
+      width: 90%;
+      max-width: 500px;
+      text-align: center;
+      position: relative;
+      animation: fadeIn 0.3s ease;
+    }
+
+    .close {
+      position: absolute;
+      top: 8px;
+      right: 15px;
+      color: #6a5944;
+      font-size: 22px;
+      font-weight: bold;
+      cursor: pointer;
+    }
+
+  /* Hamburger & Sidebar */
+  .hamburger {
+    position: fixed;
+    top: 20px;
+    left: 20px;
+    font-size: 28px;
+    cursor: pointer;
+    color: #5a4633;
+    z-index: 1100;
+    user-select: none;
+  }
+
+  .sidebar {
+    position: fixed;
+    top: 0;
+    left: -250px;
+    width: 230px;
+    height: 100%;
+    background-color: #f5e9dc;
+    box-shadow: 2px 0 10px rgba(160,120,85,0.3);
+    padding-top: 60px;
+    transition: left 0.3s ease;
+    z-index: 1099;
+    border-right: 2px solid #5a4633;
+  }
+  .sidebar.active {
+    left: 0;
+  }
+  .sidebar nav a {
+    display: block;
+    padding: 15px 25px;
+    color: #5a4633;
+    text-decoration: none;
+    font-weight: 600;
+    border-bottom: 1px solid #5a4633;
+  }
+  .sidebar nav a:hover {
+    background-color: #6d4c41;
+    color: #fff6ed;
+  }
+
+  .overlay {
+    display: none;
+    position: fixed;
+    z-index: 1098;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    background: rgba(0,0,0,0.5);
+  }
+  .overlay.active {
+    display: block;
+  }
+
+  /* Footer semplice */
+  footer {
+    text-align: center;
+    color: #6a5944;
+    padding: 25px 20px;
+    font-weight: 600;
+    font-size: 0.9rem;
+    border-top: 1.5px solid #6a5944;
+    margin-top: 40px;
+  }
+
+  /* Responsive */
+  @media(max-width: 700px) {
+    .hero-section {
+      flex-direction: column;
+      min-height: auto;
+      padding: 5vw 5vw;
+    }
+    .text-content, .image-content img {
+      flex: none;
+      max-width: 90%;
+      min-width: auto;
+      margin: 0 auto;
+    }
+    .image-content {
+    margin-top: 2rem; /* spaziatura sotto il testo */
+  }
+    .text-content h1 {
+      font-size: clamp(1.8rem, 6vw, 2.5rem);
+    }
+    .text-content h2 {
+      font-size: clamp(1rem, 5vw, 1.5rem);
+    }
+    .text-content p {
+      font-size: clamp(0.9rem, 4vw, 11.1rem);
+    }
+    .scroll-container {
+      padding-bottom: 20px;
+    }
+  }
+</style>
+</head>
+<body>
+
+  <!-- HAMBURGER ICON -->
+  <div class="hamburger" onclick="toggleMenu()">☰</div>
+
+  <!-- SIDEBAR MENU -->
+  <div class="sidebar" id="sidebar">
+    <nav>
+      <a href="homepage.html">Home</a>
+      <a href="tipi-di-pelle.html">Tipi di Pelle</a>
+      <a href="ingredienti-skincare.html">Ingredienti Chiave</a>
+      <a href="quiz.html">Scopri che pelle hai</a>
+      <a href="#">Chi Siamo</a>
+      <a href="#">Contatti</a>
+    </nav>
+  </div>
+
+  <!-- OVERLAY -->
+  <div class="overlay" id="overlay" onclick="toggleMenu()"></div>
+
+  <!-- HERO SECTION -->
+  <section class="hero-section">
+    <div class="text-content">
+      <h1>Glow Ritual</h1>
+      <h2>Il tuo rituale quotidiano di bellezza</h2>
+      <p>Immergiti nell’eleganza della skincare coreana: una routine delicata, efficace e ispirata all’armonia orientale.</p>
+    </div>
+    <div class="image-content">
+      <img src="immagini/modelle-homepage.jpg" alt="Modelle homepage" />
+    </div>
+  </section>
+
+<script>
+  function toggleMenu() {
+    const sidebar = document.getElementById('sidebar');
+    const overlay = document.getElementById('overlay');
+    sidebar.classList.toggle('active');
+    overlay.classList.toggle('active');
+  }
+</script>
+
+
+  <!-- 10 STEP SKINCARE COREANA -->
+  <h3 class="section-title">10 Step Skincare Coreana</h3>
+  <p style="text-align:center; color:#6a5944; font-style: italic; margin-bottom: 15px;">
+  Fai click sulle card per scoprirne di più
+</p>
+
+  <div class="scroll-container">
+    <div class="step" onclick="showInfo(1)">
+      <img src="immagini/olio detergente.png" alt="Detergente oleoso" />
+      <p>1. Detergente oleoso</p>
+    </div>
+    <div class="step" onclick="showInfo(2)">
+      <img src="immagini/detergente schiumoso.png" alt="Detergente schiumoso" />
+      <p>2. Detergente schiumoso</p>
+    </div>
+    <div class="step" onclick="showInfo(3)">
+      <img src="immagini/esfoliante.png" alt="Esfoliante" />
+      <p>3. Esfoliante</p>
+    </div>
+    <div class="step" onclick="showInfo(4)">
+      <img src="immagini/tonico .png" alt="Tonico" />
+      <p>4. Tonico</p>
+    </div>
+    <div class="step" onclick="showInfo(5)">
+      <img src="immagini/essenza.png" alt="Essence" />
+      <p>5. Essenza</p>
+    </div>
+    <div class="step" onclick="showInfo(6)">
+      <img src="immagini/siero .png" alt="Siero" />
+      <p>6. Siero</p>
+    </div>
+    <div class="step" onclick="showInfo(7)">
+      <img src="immagini/maschera viso.png" alt="Maschera" />
+      <p>7. Maschera</p>
+    </div>
+    <div class="step" onclick="showInfo(8)">
+      <img src="immagini/contorno occhi.png" alt="Contorno occhi" />
+      <p>8. Contorno occhi</p>
+    </div>
+    <div class="step" onclick="showInfo(9)">
+      <img src="immagini/crema viso.png" alt="Crema idratante" />
+      <p>9. Crema idratante</p>
+    </div>
+    <div class="step" onclick="showInfo(10)">
+      <img src="immagini/crema solare.png" alt="Protezione solare" />
+      <p>10. Protezione solare</p>
+    </div>
+  </div>
+
+  <!-- Modal -->
+  <div id="infoModal" class="modal">
+    <div class="modal-content">
+      <span class="close" onclick="closeModal()">&times;</span>
+      <h2 id="modalTitle"></h2>
+      <p id="modalText"></p>
+    </div>
+  </div>
+
+  <footer>
+    &copy; 2025 Glow Ritual - Giulia Vichi
+  </footer>
+<script src="homepage.js"></script>
+</body>
+</html>

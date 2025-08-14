@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Storia della Cosmesi Coreana</title>
+<style>
+    /* Sfondo pagina con immagine e velo trasparente */
+    body {
+        margin: 0;
+        font-family: 'Segoe UI', sans-serif;
+        line-height: 1.6;
+        background:
+            linear-gradient(rgba(249, 244, 239, 0.85), rgba(249, 244, 239, 0.85)),
+            url('immagini/sfondo.jpg') center/cover no-repeat fixed;
+        color: #5a4634;
+    }
+
+    header {
+        background-color: rgba(210, 180, 140, 0.9);
+        padding: 1.5rem;
+        text-align: center;
+        color: #fff;
+        border-bottom: 3px solid #c4a484;
+    }
+
+    header h1 {
+        margin: 0;
+        font-size: 2.5rem;
+        font-weight: bold;
+    }
+
+    /* Contenitore centrale con pannello sabbia meno trasparente */
+    main {
+        max-width: 900px;
+        margin: 2rem auto;
+        padding: 2.5rem;
+        background-color: rgba(232, 220, 199, 0.92); /* sabbia quasi opaco */
+        border-radius: 12px;
+        box-shadow: 0 4px 20px rgba(90, 70, 52, 0.15);
+    }
+
+    h2 {
+        color: #8b6b4a;
+        margin-top: 2rem;
+        border-bottom: 2px solid #d2b48c;
+        padding-bottom: 0.5rem;
+    }
+
+    p {
+        text-align: justify;
+    }
+
+    /* Timeline */
+    .timeline {
+        border-left: 3px solid #c4a484;
+        padding-left: 1.5rem;
+        margin: 2rem 0;
+    }
+
+    .timeline-item {
+        margin-bottom: 2rem;
+        position: relative;
+    }
+
+    .timeline-item::before {
+        content: '';
+        position: absolute;
+        left: -10px;
+        top: 5px;
+        width: 15px;
+        height: 15px;
+        background-color: #c4a484;
+        border-radius: 50%;
+        border: 2px solid #fff;
+    }
+
+    .year {
+        font-weight: bold;
+        color: #a0522d;
+    }
+
+    footer {
+        background-color: rgba(210, 180, 140, 0.9);
+        text-align: center;
+        padding: 1rem;
+        margin-top: 2rem;
+        color: #fff;
+        font-size: 0.9rem;
+    }
+  </style>
+</head>
+<body>
+
+  <header class="hero" role="banner">
+    <h1 class="hero__title">La Storia della Skincare Coreana</h1>
+    <p class="hero__subtitle">Tradizione, ingredienti e innovazione dal Regno di Silla alla K-Beauty</p>
+  </header>
+
+  <main class="wrap" role="main">
+    <p class="intro">
+      In Corea, l’aspetto esteriore è da sempre considerato specchio dell’interiorità. La skincare nasce come cura di sé
+      e si evolve nei secoli integrando rituali, ingredienti naturali e tecnologia.
+    </p>
+
+    <section class="timeline" aria-label="Linea del tempo skincare coreana">
+      <!-- 1 -->
+      <article class="event">
+        <span class="periodo">Epoca dei Tre Regni (57 a.C. – 668 d.C.)</span>
+        <h2>Origini e simbolismo dell’armonia</h2>
+        <p>Sotto il Regno di Silla compaiono i primi cosmetici. Gli <strong>Hwarang</strong>, poeti-guerrieri, li usano come
+        espressione di armonia tra bellezza e spirito. Contenitori in terracotta custodiscono un patrimonio nascente.</p>
+      </article>
+
+      <!-- 2 -->
+      <article class="event">
+        <span class="periodo">Dinastia Goryeo (918 – 1392)</span>
+        <h2>L’età d’oro e il celadon</h2>
+        <p>L’apertura ai commerci introduce ingredienti e tecniche raffinate; i cosmetici sono conservati in
+        pregiate ceramiche <em>celadon</em>. La <strong>pelle chiara</strong> diventa segno di status.</p>
+        <ul>
+          <li><strong>Olio di ricino</strong> e <strong>chiodi di garofano</strong> per capelli morbidi e profumati</li>
+          <li><strong>Fagioli indiani</strong> ricchi di saponina per detergere</li>
+          <li><strong>Olio di albicocche</strong> o <strong>pesche</strong> per luminosità</li>
+        </ul>
+      </article>
+
+      <!-- 3 -->
+      <article class="event">
+        <span class="periodo">Dinastia Joseon (1392 – 1897)</span>
+        <h2>Eleganza della sobrietà</h2>
+        <p>Il confucianesimo favorisce un trucco leggero e naturale. Ciononostante, si perfezionano pratiche e accessori
+        raffinati.</p>
+        <ul>
+          <li>Bagni al <strong>ginseng</strong></li>
+          <li>Creme schiarenti con <strong>miglio</strong>, <strong>fiori di pesco</strong> e <strong>semi di zucca</strong></li>
+          <li>Scatoline in porcellana, specchi e pettini</li>
+        </ul>
+      </article>
+
+      <!-- 4 -->
+      <article class="event">
+        <span class="periodo">XVIII secolo</span>
+        <h2>Bellezza, arte e status</h2>
+        <p><strong>Hyewon</strong> ritrae i canoni nel <em>Ritratto della bellezza</em>. Le parrucche a trecce a spirale,
+        simbolo di status, vengono proibite nel 1788 per eccesso di ostentazione.</p>
+      </article>
+
+      <!-- 5 -->
+      <article class="event">
+        <span class="periodo">Occupazione giapponese (1910 – 1945)</span>
+        <h2>Influenze moderne</h2>
+        <p>La “<em>ragazza moderna</em>” introduce stili occidentali (caschetto, emancipazione). I prodotti giapponesi
+        dominano il mercato, mentre nascono i primi grandi marchi locali.</p>
+      </article>
+
+      <!-- 6 -->
+      <article class="event">
+        <span class="periodo">1915 – Bakgabun</span>
+        <h2>La prima cipria di massa</h2>
+        <p>Il <strong>Bakgabun</strong> (Park Powder) segna la transizione industriale. Ritirato per l’alto contenuto di
+        piombo, spinge a ricette più sicure.</p>
+      </article>
+
+      <!-- 7 -->
+      <article class="event">
+        <span class="periodo">Guerra di Corea (1950 – 1953)</span>
+        <h2>Dalla ricostruzione all’estetica</h2>
+        <p>La chirurgia plastica nasce come ricostruttiva per i soldati e si diffonde poi in ambito estetico,
+        contribuendo alla futura leadership del Paese nel settore.</p>
+      </article>
+
+      <!-- 8 -->
+      <article class="event">
+        <span class="periodo">Anni ’60 – ’80</span>
+        <h2>Protezionismo e industria locale</h2>
+        <p>Il divieto d’importazione favorisce la crescita dei marchi nazionali. Si afferma un nuovo canone:
+        occhi più grandi, <em>V-line</em> del viso, pelle chiara.</p>
+      </article>
+
+      <!-- 9 -->
+      <article class="event">
+        <span class="periodo">Anni 2000 – K-Beauty</span>
+        <h2>La rivoluzione globale</h2>
+        <p>La <strong>BB cream</strong> (ideata in Germania, perfezionata in Corea) diventa iconica e apre la strada ai
+        brand coreani nel mondo.</p>
+        <ul>
+          <li>Bava di <strong>lumaca</strong>, <strong>centella</strong>, <strong>propoli</strong></li>
+          <li><strong>Carbone di bambù</strong>, <strong>estratto di betulla</strong>, alghe</li>
+          <li>Routine in <strong>10 step</strong>, packaging curato</li>
+        </ul>
+      </article>
+
+      <!-- 10 -->
+      <article class="event">
+        <span class="periodo">Oggi</span>
+        <h2>Tradizione + tecnologia</h2>
+        <p>La skincare è parte della <em>Hallyu</em>: ingredienti naturali e R&amp;S all’avanguardia,
+        con crescente attenzione a inclusività e benessere.</p>
+      </article>
+    </section>
+  </main>
+
+  <footer role="contentinfo">
+    &copy; 2025 La Tua Azienda di Skincare · Tutti i diritti riservati
+  </footer>
+</body>
+</html>
+
